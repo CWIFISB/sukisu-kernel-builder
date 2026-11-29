@@ -33,7 +33,7 @@ GCC32_REPO="https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/ar
 GCC64_MIRROR="https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9"
 GCC32_MIRROR="https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9"
 GCC_MIRROR_BR="lineage-19.1"
-SUKISU_REPO="https://github.com/SukiSU-Nova/SukiSU-Nova"
+SUKISU_REPO="https://github.com/SukiSU-Ultra/SukiSU-Ultra"
 SUKISU_SETUP_URL="https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh"
 AK3_REPO="https://github.com/osm0sis/AnyKernel3"
 
@@ -1501,19 +1501,6 @@ integrate_sukisu() {
       info "克隆 SukiSU 源码: $SUKISU_REPO (分支 $KSU_BRANCH)"
       if ! git clone --depth 1 -b "$KSU_BRANCH" "$SUKISU_REPO" KernelSU; then
         die "SukiSU 源码克隆失败"
-      fi
-      # picasso 4.19.113: 锁定到指定 commit（旧 Ultra 线），不走 builtin 分支 HEAD
-      if [ -n "${PICASSO_ULTRA_COMMIT:-}" ]; then
-        info "锁定 SukiSU commit: $PICASSO_ULTRA_COMMIT"
-        if ! git fetch --depth 1 origin "$PICASSO_ULTRA_COMMIT" >>"$LOG_FILE" 2>&1; then
-          die "SukiSU 指定 commit 拉取失败: $PICASSO_ULTRA_COMMIT"
-        fi
-        if ! git checkout --detach "$PICASSO_ULTRA_COMMIT" >>"$LOG_FILE" 2>&1; then
-          die "SukiSU checkout 失败: $PICASSO_ULTRA_COMMIT"
-        fi
-        ACTUAL=$(git rev-parse HEAD)
-        [ "$ACTUAL" = "$PICASSO_ULTRA_COMMIT" ] || die "提交核对失败: 期望 $PICASSO_ULTRA_COMMIT 实际 $ACTUAL"
-        ok "SukiSU 实际提交: $ACTUAL"
       fi
     fi
     # 与官方 setup.sh 相同的三处补丁

@@ -77,11 +77,6 @@ on:
         required: false
         type: boolean
         default: false
-      picasso_ultra_commit:
-        description: '仅 picasso 4.19.113 用: 锁定 SukiSU-Ultra commit(留空=跟随 builtin 分支 HEAD)'
-        required: false
-        type: string
-        default: ''
       publish:
         description: '编译成功后自动发布到 GitHub Release(附带设备/内核/版本等说明)'
         required: false
@@ -154,10 +149,6 @@ on:
         required: false
         type: boolean
         default: false
-      picasso_ultra_commit:
-        required: false
-        type: string
-        default: ''
       publish:
         required: false
         type: boolean
@@ -275,7 +266,6 @@ jobs:
           CUSTOM_ANDROID: ${{ inputs.custom_android }}
           CUSTOM_GKI: ${{ inputs.custom_gki }}
           DRY_RUN: ${{ inputs.dry_run }}
-          PICASSO_ULTRA_COMMIT: ${{ inputs.picasso_ultra_commit }}
           # ccache: 复用编译产物缓存, 同一设备/版本重复编译可大幅提速
           KERNEL_CCACHE: '1'
           CCACHE_DIR: /home/runner/.ccache
