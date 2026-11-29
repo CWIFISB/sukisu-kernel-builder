@@ -33,7 +33,7 @@ GCC32_REPO="https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/ar
 GCC64_MIRROR="https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9"
 GCC32_MIRROR="https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9"
 GCC_MIRROR_BR="lineage-19.1"
-SUKISU_REPO="https://github.com/SukiSU-Ultra/SukiSU-Ultra"
+SUKISU_REPO="https://github.com/SukiSU-Nova/SukiSU-Nova"
 SUKISU_SETUP_URL="https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh"
 AK3_REPO="https://github.com/osm0sis/AnyKernel3"
 
