@@ -1502,6 +1502,19 @@ integrate_sukisu() {
       if ! git clone --depth 1 -b "$KSU_BRANCH" "$SUKISU_REPO" KernelSU; then
         die "SukiSU 源码克隆失败"
       fi
+      # picasso 4.19.113: 锁定到指定 commit（旧 Ultra 线），不走 builtin 分支 HEAD
+      if [ -n "${PICASSO_ULTRA_COMMIT:-}" ]; then
+        info "锁定 SukiSU commit: $PICASSO_ULTRA_COMMIT"
+        if ! git fetch --depth 1 origin "$PICASSO_ULTRA_COMMIT" >>"$LOG_FILE" 2>&1; then
+          die "SukiSU 指定 commit 拉取失败: $PICASSO_ULTRA_COMMIT"
+        fi
+        if ! git checkout --detach "$PICASSO_ULTRA_COMMIT" >>"$LOG_FILE" 2>&1; then
+          die "SukiSU checkout 失败: $PICASSO_ULTRA_COMMIT"
+        fi
+        ACTUAL=$(git rev-parse HEAD)
+        [ "$ACTUAL" = "$PICASSO_ULTRA_COMMIT" ] || die "提交核对失败: 期望 $PICASSO_ULTRA_COMMIT 实际 $ACTUAL"
+        ok "SukiSU 实际提交: $ACTUAL"
+      fi
     fi
     # 与官方 setup.sh 相同的三处补丁
     ln -sf "$(realpath --relative-to=drivers KernelSU/kernel)" drivers/kernelsu
