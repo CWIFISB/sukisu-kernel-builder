@@ -16,11 +16,12 @@
   "upstream_patch_sha256": "9c00d5e8d402c2523821b80f159dd5cfbe95974a7e747506a39ade8059211ca1",
   "upstream_inline_hook_sha256": "9afa89ee6474b80e2615096b926c1d8eef1cb7585f74130a375fbe6cf63d00f2",
   "patch_file": "picasso-4.19.113-nova4bec-susfs2.4.patch",
-  "patch_sha256": "22d05c7147a159cd227b7e6c568a517240bb94ce78ea39df48553e48a88e624f",
+  "patch_sha256": "b1b47ea23862567434397b08f034aafdcb90a20fc82b71d28c8bb604f5c4c65d",
   "adaptations": [
     "fdinfo: retain MiCode IN_ALL_EVENTS and ignored_mask; replace absent inotify_mark_user_mask helper with mark->mask & IN_ALL_EVENTS in added spoof paths",
     "read hook: match Nova ksu_handle_sys_read(unsigned int,char __user **,size_t *) and call with fd,&buf,&count",
-    "SELinux init transition: match Nova KERNEL_SU_CONTEXT u:r:ksu:s0 instead of legacy upstream u:r:su:s0"
+    "SELinux init transition: match Nova KERNEL_SU_CONTEXT u:r:ksu:s0 instead of legacy upstream u:r:su:s0",
+    "sucompat hooks: Nova 4bec defines ksu_su_compat_enabled as bool; use extern bool and READ_ONCE in exec/open/stat, not a static_key_true object"
   ],
   "validation": {
     "patch_dryrun_fuzz": 0,
@@ -50,7 +51,7 @@
     {
       "path": "fs/exec.c",
       "before_sha256": "dc5076dca00627ecf418765195c05b2ea2cb4f5417ba5c67a29ec0fce62bee13",
-      "after_sha256": "1ccc65e35916bf5ec09d45bc3ed9d4c5bec1ca2c464d586c1d195e2831ca4b90"
+      "after_sha256": "c07c59ee0e464b651539d8ab736b0d6f6fec912e38e0e0a9cda8243fbdd4f541"
     },
     {
       "path": "fs/namei.c",
@@ -70,7 +71,7 @@
     {
       "path": "fs/open.c",
       "before_sha256": "5bb8971a42332f36e63b6d06071e9f7fbc06931659186f03a84e84fd67220b13",
-      "after_sha256": "ad08b6e7868da5001aed77f9e7e67152d979adf27e9402970f50c3cbd58bf7fb"
+      "after_sha256": "f2915c02eb557dd222a0da1642aebc814950d347133d42f9923f9a509761ab5f"
     },
     {
       "path": "fs/proc/base.c",
@@ -110,7 +111,7 @@
     {
       "path": "fs/stat.c",
       "before_sha256": "21bca9f3565e5d910948664b411781436c2d4b44dda8f0cb497d491806718e8b",
-      "after_sha256": "fb3d53535d5cdf81826e8cf6e9a815d1df9186cb6b099676f3a3a6c37a865847"
+      "after_sha256": "ade55271c6a1422f628098979c43075305435dc3f81dd48ec22ae554ea26e538"
     },
     {
       "path": "fs/statfs.c",
