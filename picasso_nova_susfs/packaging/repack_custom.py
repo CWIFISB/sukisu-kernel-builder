@@ -24,9 +24,11 @@ def fail(message):
 
 
 def sha256(path):
-    with Path(path).open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
-
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 def checked_file(path, expected_hash, expected_bytes=None):
     path = Path(path).resolve(strict=True)
