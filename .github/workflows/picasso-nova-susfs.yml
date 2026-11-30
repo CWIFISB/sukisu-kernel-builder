@@ -1,0 +1,42 @@
+name: Picasso Nova + SUSFS boot.img
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: picasso-nova-susfs-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      PICASSO_WORK: ${{ runner.temp }}/picasso-nova-susfs-${{ github.run_id }}-${{ github.run_attempt }}
+      PICASSO_OUTPUT: ${{ github.workspace }}/output/picasso-nova-susfs
+      JOBS: '4'
+    steps:
+      - name: Checkout additive picasso build files
+        uses: actions/checkout@v4
+      - name: Install native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev python3 curl git patch xz-utils zstd cpio rsync file libtinfo5
+      - name: Build pinned Nova + SUSFS and repack official boot components
+        run: bash picasso_nova_susfs/build_factory.sh
+      - name: Record completed log hash
+        if: always()
+        run: |
+          mkdir -p "$PICASSO_OUTPUT"
+          if [ -f "$PICASSO_OUTPUT/build.log" ]; then
+            cd "$PICASSO_OUTPUT"
+            sha256sum build.log > build.log.sha256
+          fi
+      - name: Upload boot image or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picasso-nova-susfs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/picasso-nova-susfs/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

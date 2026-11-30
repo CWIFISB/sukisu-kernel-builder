@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kernel_repository": "MiCode/Xiaomi_Kernel_OpenSource",
+  "kernel_ref": "picasso-r-oss",
+  "kernel_commit": "61e4abf674639d96a710cd9de44e68ec26eb09dd",
+  "nova_repository": "SukiSU-Nova/SukiSU-Nova",
+  "nova_ref": "builtin",
+  "nova_commit": "4bec532dd447e2852aa8932afa768255350c103a",
+  "susfs_version": "v2.4.0",
+  "upstream_repository": "JackA1ltman/NonGKI_Kernel_Build_2nd",
+  "upstream_commit": "e2778a3083ec63658e7cd3927f5362786bb8d339",
+  "upstream_paths": [
+    "Patches/Patch/susfs_patch_to_4.19.patch",
+    "Patches/susfs_inline_hook_patches.sh"
+  ],
+  "upstream_patch_sha256": "9c00d5e8d402c2523821b80f159dd5cfbe95974a7e747506a39ade8059211ca1",
+  "upstream_inline_hook_sha256": "9afa89ee6474b80e2615096b926c1d8eef1cb7585f74130a375fbe6cf63d00f2",
+  "patch_file": "picasso-4.19.113-nova4bec-susfs2.4.patch",
+  "patch_sha256": "22d05c7147a159cd227b7e6c568a517240bb94ce78ea39df48553e48a88e624f",
+  "adaptations": [
+    "fdinfo: retain MiCode IN_ALL_EVENTS and ignored_mask; replace absent inotify_mark_user_mask helper with mark->mask & IN_ALL_EVENTS in added spoof paths",
+    "read hook: match Nova ksu_handle_sys_read(unsigned int,char __user **,size_t *) and call with fd,&buf,&count",
+    "SELinux init transition: match Nova KERNEL_SU_CONTEXT u:r:ksu:s0 instead of legacy upstream u:r:su:s0"
+  ],
+  "validation": {
+    "patch_dryrun_fuzz": 0,
+    "patch_dryrun_exit": 0,
+    "patched_files_sha256_verified": true,
+    "setresuid_hook_present": true,
+    "sys_read_three_argument_abi": true,
+    "compiled": false,
+    "boot_tested": false
+  },
+  "files": [
+    {
+      "path": "block/ioprio.c",
+      "before_sha256": "e03f21963790f0aaf03bca1bb62c3076ed0a840678a445ed7ae81c0c0b6e1990",
+      "after_sha256": "ced685a5c8527fd49d2350ed6c79c856ac07a6a10ed03dda4671ae91f9811370"
+    },
+    {
+      "path": "drivers/input/input.c",
+      "before_sha256": "cf411ccbef03a7d5db6438c9ec31b3bc566609cb378a2fb044ee77209225efc1",
+      "after_sha256": "962c98fb1a048161876f148b148f728cf8aab41ba61896ce2cb35b57f9c01e8f"
+    },
+    {
+      "path": "fs/Makefile",
+      "before_sha256": "231964c585542f3ec5a765e58d40c25771a15b2e186dabbe66b4cb53e0e049d7",
+      "after_sha256": "0bd97ea8472553559ede7ead233734dc1b509b09954f1e6b87d4d379ac9ae213"
+    },
+    {
+      "path": "fs/exec.c",
+      "before_sha256": "dc5076dca00627ecf418765195c05b2ea2cb4f5417ba5c67a29ec0fce62bee13",
+      "after_sha256": "1ccc65e35916bf5ec09d45bc3ed9d4c5bec1ca2c464d586c1d195e2831ca4b90"
+    },
+    {
+      "path": "fs/namei.c",
+      "before_sha256": "ecf957579f6cb0420efff6d7196d2c544427e5d5cf2729193807ecf24cf0b74d",
+      "after_sha256": "42012a42b8df6cd42465e128be5fe85a9b89e53780b58ae0c8c4993458992988"
+    },
+    {
+      "path": "fs/namespace.c",
+      "before_sha256": "983a16b4061db07b9d098d15b036255f3ab584d8ab07567ed6a88deb5e0307f2",
+      "after_sha256": "618565e06b45c55da263e5488a4b574971de19c7dd71243155b7bdba64b8507d"
+    },
+    {
+      "path": "fs/notify/fdinfo.c",
+      "before_sha256": "84d5ab5fb1f5dd6b3171939b8db38a4a447921a0df13853c014e12136a641833",
+      "after_sha256": "aef35ef03a4137ec4e87af955c14117f9345d2a353b12ee9b44181105beb783e"
+    },
+    {
+      "path": "fs/open.c",
+      "before_sha256": "5bb8971a42332f36e63b6d06071e9f7fbc06931659186f03a84e84fd67220b13",
+      "after_sha256": "ad08b6e7868da5001aed77f9e7e67152d979adf27e9402970f50c3cbd58bf7fb"
+    },
+    {
+      "path": "fs/proc/base.c",
+      "before_sha256": "48ab0e73dbbcfe5d6cf3ba96317fe4f1dd0f979eb07f8400ae18e6de7107159a",
+      "after_sha256": "8fc584d821108264ee3e35f992cf6a12f0113e8b49b85e716c70e317c71a74ee"
+    },
+    {
+      "path": "fs/proc/cmdline.c",
+      "before_sha256": "f72e7aa795a63e8ef2ea957b2d4d82917df2dae86b05b249e09d01ca951de8f4",
+      "after_sha256": "38492092a712b2b6c768bb6a566271eef96f30f5088b2f1afbc09193374271b9"
+    },
+    {
+      "path": "fs/proc/fd.c",
+      "before_sha256": "19c141cba6274254b205cee8d7bbcaacdcf7f56534804c21e82d3d4d827402b3",
+      "after_sha256": "d09606471409e6267959edafda4c978ade79596040147c6eb78b32a783aaa07b"
+    },
+    {
+      "path": "fs/proc/task_mmu.c",
+      "before_sha256": "3742369443a13d407807f7a56a5e835a985fa4655b3609c513e7111919d1d14c",
+      "after_sha256": "c5a9d48afacea6204e34621806792a26d9c85734ef7567dc12af8f7c4b2ac4b8"
+    },
+    {
+      "path": "fs/proc_namespace.c",
+      "before_sha256": "edc569cce26aa4a57d8b706f2a560d07da7f9b3661121c4ee45093fa5ac63bb0",
+      "after_sha256": "b1260867a92ca423a35441799357135e4945e781f0dde4a707fab94100b65686"
+    },
+    {
+      "path": "fs/read_write.c",
+      "before_sha256": "4672ea05be89166be99c3c188c86670bc7feef13b675388b3f95ad5356d51117",
+      "after_sha256": "d7446ccfa1ec3131f4b808cea030e9c811388fc4de26314915ba1bb605db8a93"
+    },
+    {
+      "path": "fs/readdir.c",
+      "before_sha256": "d36ccc840dbb30b10693fba1f22d13d5e473f8dad19e9f323856d0e1aaab491b",
+      "after_sha256": "8711eda8a60d9fb29887c73cf5203afe2e721849535e704cc73d59573c4eae5a"
+    },
+    {
+      "path": "fs/stat.c",
+      "before_sha256": "21bca9f3565e5d910948664b411781436c2d4b44dda8f0cb497d491806718e8b",
+      "after_sha256": "fb3d53535d5cdf81826e8cf6e9a815d1df9186cb6b099676f3a3a6c37a865847"
+    },
+    {
+      "path": "fs/statfs.c",
+      "before_sha256": "45e5de081faedb904fbf22874ee26db945d0370712a2a59b866615225b1ad659",
+      "after_sha256": "4d6a727acd0acdfa26c478d701a806b56cfb618124d2862b58085fa7b551b050"
+    },
+    {
+      "path": "fs/super.c",
+      "before_sha256": "41f5eac8bba59937cb9072ef14df3f0e7e08cef527c4bc2a7c203ef73f9addef",
+      "after_sha256": "164349a1f600e23b035b6a24065a3d96a839018f2efdf5f234ecebe5de037f1b"
+    },
+    {
+      "path": "fs/susfs.c",
+      "before_sha256": null,
+      "after_sha256": "54070bd073363ee0cbb70b4959788e99c16bffa71a56705d77bbbe6bf1daf454"
+    },
+    {
+      "path": "include/linux/susfs.h",
+      "before_sha256": null,
+      "after_sha256": "763a502a37c3ffa3807ba2cab46af31807b8bd87cccb86d12e552d0532a96573"
+    },
+    {
+      "path": "include/linux/susfs_def.h",
+      "before_sha256": null,
+      "after_sha256": "e7a7ca570b3a1b18a08fe74467d03f11a7020807349777e89566dde365fd66bc"
+    },
+    {
+      "path": "kernel/kallsyms.c",
+      "before_sha256": "9e5e7bcb1ef2fbc1d4c273405f357c409795db28f8b7213fb3920d480d4e1af4",
+      "after_sha256": "a8a7e7165373c624801520c7950ed6e3c9436b05d30c12930891852413389916"
+    },
+    {
+      "path": "kernel/reboot.c",
+      "before_sha256": "50ef16429e30b2ff0d17e9596be3ee0ffac070c2294fe6f385e1b9cc518c77f8",
+      "after_sha256": "5cbaadbb4aae9707b03b80e50c67d95e5dbfa91d72a095799999fb84ae52db47"
+    },
+    {
+      "path": "kernel/sys.c",
+      "before_sha256": "9841d82382302a4e16fb781ffbe0de8a35f316601456346d773caeb160b69ee2",
+      "after_sha256": "c0922b453fd177f3ead7462108bf35b820f4c14fc30e56dc95831603d516d6e7"
+    },
+    {
+      "path": "mm/memory.c",
+      "before_sha256": "9e9ada653d43fe0fbecf898f6b8a75f7378f36f7b3bea28ee0d6c86e6b4acfbd",
+      "after_sha256": "857e52c190c53fa80f5e5ce9458a122fbbd8388dae226d5428cf2b222de9745c"
+    },
+    {
+      "path": "security/selinux/avc.c",
+      "before_sha256": "e24074ed96113ae1438c3a98249ca68f81f9e0df5cf64971bf5dc3f495393e4d",
+      "after_sha256": "7dcfcb5136736b048c7476fad314805ece5b98e2014f3a2690e9ee2ec8da84b7"
+    },
+    {
+      "path": "security/selinux/hooks.c",
+      "before_sha256": "ff730437f8cdbd06e789004c56582abef6c36117e4cbd30e83ee92b318a0bca5",
+      "after_sha256": "2b5d093f579ffd95a42c0d96d94ee378a546d2964beecb82131939f3d8110394"
+    }
+  ]
+}
