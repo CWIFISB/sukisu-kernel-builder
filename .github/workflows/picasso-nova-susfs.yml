@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
-      PICASSO_WORK: ${{ runner.temp }}/picasso-nova-susfs-${{ github.run_id }}-${{ github.run_attempt }}
+      PICASSO_WORK: /tmp/picasso-nova-susfs-${{ github.run_id }}-${{ github.run_attempt }}
       PICASSO_OUTPUT: ${{ github.workspace }}/output/picasso-nova-susfs
       JOBS: '4'
     steps:
